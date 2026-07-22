@@ -5,8 +5,8 @@
   }
 
   // Highlight active nav link on scroll
-  const sections = document.querySelectorAll("#about, #projects, #photography");
-  const navLinks = document.querySelectorAll(".hero-nav a");
+  const sections = document.querySelectorAll("#about, #projects");
+  const navLinks = document.querySelectorAll(".hero-nav a[href^='#']");
 
   if (sections.length && navLinks.length) {
     const observer = new IntersectionObserver(

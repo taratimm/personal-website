@@ -467,11 +467,75 @@ ul {
   color: var(--blue-dark);
 }
 
-/* ─── Photography collage (reference layout) ─── */
+/* ─── Photography page ─── */
+.page-photography {
+  background: var(--blue);
+  min-height: 100vh;
+}
+
+.photo-page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--blue) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.photo-back {
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease);
+}
+
+.photo-back:hover {
+  opacity: 1;
+}
+
+.photo-page-nav {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.photo-page-nav a {
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 0.2s var(--ease);
+}
+
+.photo-page-nav a:hover,
+.photo-page-nav a[aria-current="page"] {
+  opacity: 1;
+}
+
 .photography-section {
   background: var(--blue);
   padding: 4rem 1.5rem 5rem;
   margin-top: 2rem;
+}
+
+.photography-section--page {
+  margin-top: 0;
+  padding: 2rem clamp(0.75rem, 2vw, 1.5rem) 4rem;
+  min-height: calc(100vh - 4rem);
 }
 
 .photo-header {
@@ -512,7 +576,7 @@ ul {
 .photo-collage-wrap {
   display: flex;
   justify-content: center;
-  padding: 0 1rem;
+  padding: 0;
 }
 
 /*
@@ -525,6 +589,18 @@ ul {
   max-width: min(1320px, 96vw);
   margin: 0 auto;
   line-height: 0;
+}
+
+/* Dedicated page: fewer columns → much larger images, full-bleed scroll */
+.photo-collage--large {
+  column-count: 3;
+  column-gap: 0.65rem;
+  max-width: min(1680px, 100%);
+  width: 100%;
+}
+
+.photo-collage--large .photo-frame {
+  margin-bottom: 0.65rem;
 }
 
 .photo-frame {
@@ -541,6 +617,22 @@ ul {
   height: auto;
   display: block;
   vertical-align: top;
+}
+
+.site-footer--on-blue {
+  background: transparent;
+  border-top: 1px solid rgba(248, 245, 238, 0.18);
+  color: var(--blue-pale);
+}
+
+.site-footer--on-blue .social-icon {
+  color: var(--cream);
+  border-color: rgba(248, 245, 238, 0.35);
+}
+
+.site-footer--on-blue .social-icon:hover {
+  border-color: var(--cream);
+  background: rgba(248, 245, 238, 0.12);
 }
 
 .site-footer {
@@ -598,6 +690,11 @@ ul {
     column-count: 4;
     max-width: min(960px, 94vw);
   }
+
+  .photo-collage--large {
+    column-count: 2;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -625,9 +722,27 @@ ul {
     padding: 3rem 1rem 4rem;
   }
 
+  .photography-section--page {
+    padding: 1.5rem 0.75rem 3rem;
+  }
+
+  .photo-page-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .photo-collage {
     column-count: 2;
     max-width: 100%;
+  }
+
+  .photo-collage--large {
+    column-count: 1;
+    column-gap: 0;
+  }
+
+  .photo-collage--large .photo-frame {
+    margin-bottom: 0.75rem;
   }
 }
 
